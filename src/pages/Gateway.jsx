@@ -10,26 +10,24 @@ const prefetchJourney = () => import('./Home');
 const CHOICES = [
   {
     to: '/minimal',
-    idx: '01',
     kicker: 'For recruiters',
     title: 'Minimalist',
-    desc: 'Skills, experience, projects and contact on one quiet page. Loads instantly and prints as a résumé.',
     cta: 'Open',
     key: '1',
     modifier: 'gw-choice--minimal'
   },
   {
     to: '/journey',
-    idx: '02',
-    kicker: 'The full experience',
-    title: 'Continue to the journey',
-    desc: 'Interactive 3D, the story told chapter by chapter, and the writing log.',
+    kicker: 'Interactive',
+    title: 'Full portfolio',
     cta: 'Enter',
     key: '2',
     modifier: 'gw-choice--journey',
     onIntent: prefetchJourney
   }
 ];
+
+const RECRUITER = CHOICES[0];
 
 export default function Gateway() {
   const navigate = useNavigate();
@@ -51,24 +49,26 @@ export default function Gateway() {
       </Helmet>
 
       <div className="gw-top">
-        <span className="gw-sys mono hidden-mobile">SYS.PORTFOLIO // v2.0</span>
+        <Link to={RECRUITER.to} className="hud-card gw-recruiter" aria-label="For recruiters: open the minimalist résumé view">
+          <span className="gw-kicker mono">FOR RECRUITERS</span>
+          <span className="gw-recruiter-title">
+            {RECRUITER.title} <span aria-hidden="true">→</span>
+          </span>
+          <kbd className="gw-kbd" aria-label={`Shortcut key ${RECRUITER.key}`}>{RECRUITER.key}</kbd>
+        </Link>
         <ThemeToggle />
       </div>
 
       <div className="gw-inner animate-in">
-        <p className="whoami mono">// IDENTITY_CONFIRMED</p>
         <h1 className="glitch gw-name" data-text={IDENTITY.name.toUpperCase()}>
           {IDENTITY.name.toUpperCase()}
         </h1>
         <p className="gw-role mono">
           {IDENTITY.role.toUpperCase()} <span className="gw-sep">·</span> {IDENTITY.focus.toUpperCase()}
         </p>
-        <p className="gw-prompt mono" aria-hidden="true">
-          <span className="prompt">&gt;</span> SELECT_INTERFACE<span className="caret">▌</span>
-        </p>
 
-        <div className="gw-choices" role="group" aria-label="Choose how to explore the portfolio">
-          {CHOICES.map((c) => (
+        <div className="gw-choices gw-choices--single">
+          {CHOICES.filter((c) => c !== RECRUITER).map((c) => (
             <Link
               key={c.to}
               to={c.to}
@@ -76,10 +76,8 @@ export default function Gateway() {
               onMouseEnter={c.onIntent}
               onFocus={c.onIntent}
             >
-              <span className="gw-idx mono" aria-hidden="true">[{c.idx}]</span>
               <span className="gw-kicker mono">{c.kicker.toUpperCase()}</span>
               <span className="gw-title">{c.title}</span>
-              <span className="gw-desc">{c.desc}</span>
               <span className="gw-cta mono">
                 {c.cta.toUpperCase()} <span aria-hidden="true">→</span>
                 <kbd className="gw-kbd" aria-label={`Shortcut key ${c.key}`}>{c.key}</kbd>
@@ -89,7 +87,6 @@ export default function Gateway() {
         </div>
 
         <p className="gw-foot mono">
-          // BOTH INTERFACES LINK TO EACH OTHER <span className="gw-sep">·</span>{' '}
           <a href={SITE.socials.github} target="_blank" rel="noreferrer">GITHUB ↗</a>
         </p>
       </div>

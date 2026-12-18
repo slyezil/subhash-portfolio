@@ -1016,6 +1016,37 @@ a.stat-sub:hover {
   margin-bottom: 24px;
 }
 
+.proj-desc:has(+ .proj-points) {
+  margin-bottom: 14px;
+}
+
+.proj-points {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.proj-points li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.proj-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--cyan);
+  transform: rotate(45deg);
+}
+
 .proj-foot {
   margin-top: auto;
   display: flex;
@@ -1599,10 +1630,52 @@ a.stat-sub:hover {
   gap: 18px;
 }
 
-.gw-sys {
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
+.gw-recruiter {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 2px;
+  padding: 10px 14px;
+  color: var(--text);
+  text-align: left;
+}
+
+.gw-recruiter .gw-kicker {
+  grid-column: 1;
+  font-size: 0.62rem;
+}
+
+.gw-recruiter-title {
+  grid-column: 1;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.gw-recruiter .gw-kbd {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin-left: 0;
+}
+
+.gw-recruiter:hover .gw-recruiter-title,
+.gw-recruiter:focus-visible .gw-recruiter-title {
+  color: var(--cyan);
+  text-shadow: 0 0 14px var(--glow-cyan);
+}
+
+.gw-recruiter:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.gw-choices.gw-choices--single {
+  grid-template-columns: minmax(0, 460px);
+  justify-content: center;
 }
 
 .gw-inner {
@@ -1711,18 +1784,12 @@ a.stat-sub:hover {
   border-color: var(--magenta);
 }
 
-.gw-desc {
-  color: var(--text-muted);
-  font-size: 1rem;
-  line-height: 1.55;
-  flex: 1;
-}
-
 .gw-cta {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: auto;
+  padding-top: 8px;
   color: var(--cyan);
   font-size: 0.8rem;
 }

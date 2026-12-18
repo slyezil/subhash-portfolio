@@ -24,6 +24,13 @@ export default function ProjectCard({ project }) {
       </div>
       <h3 className="proj-title">{project.title}</h3>
       <p className="proj-desc">{project.desc}</p>
+      {project.highlights?.length > 0 && (
+        <ul className="proj-points">
+          {project.highlights.map((h) => (
+            <li key={h}>{h}</li>
+          ))}
+        </ul>
+      )}
       <div className="proj-foot">
         {!dead && (
           <LinkEl {...linkProps} className="proj-link mono">

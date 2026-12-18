@@ -58,7 +58,7 @@ export default function Minimal() {
         <Link className="min-nav" to="/">← START</Link>
         <div className="min-topbar-right">
           <Link className="min-nav" to="/journey" title="Switch to the full interactive site">
-            CONTINUE TO THE JOURNEY →
+            FULL PORTFOLIO →
           </Link>
           <ThemeToggle />
         </div>
@@ -134,6 +134,13 @@ export default function Minimal() {
               </span>
             </div>
             <p className="min-desc">{p.desc}</p>
+            {p.highlights?.length > 0 && (
+              <ul className="min-points">
+                {p.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            )}
           </article>
         ))}
         {RESUME.moreProjects.length > 0 && (
@@ -176,8 +183,7 @@ export default function Minimal() {
       </Section>
 
       <footer className="min-footer mono no-print">
-        <span>// PREFER THE INTERACTIVE VERSION?</span>{' '}
-        <Link className="min-nav" to="/journey">CONTINUE TO THE JOURNEY →</Link>
+        <Link className="min-nav" to="/journey">VIEW THE FULL PORTFOLIO →</Link>
       </footer>
     </div>
   );

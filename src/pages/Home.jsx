@@ -1,6 +1,6 @@
 ﻿import { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
-import { SITE, SKILL_ICONS } from '../data/siteConfig';
+import { RESUME, SITE, SKILL_ICONS } from '../data/siteConfig';
 import { PROJECTS } from '../data/projects';
 import useCountUp from '../hooks/useCountUp';
 import ProjectCard from '../components/ProjectCard';
@@ -12,8 +12,6 @@ const SpinningPyramids = lazy(() => import('../components/SpinningPyramids'));
 const FloatingNodes = lazy(() => import('../components/FloatingNodes'));
 
 const HOOK = 'I turn raw logic into living systems.';
-const STORY_BIO =
-  'From algorithmic ladders to LLM memory layers — this is the record of an engineer turning pure logic into products people can touch. Scroll to read it chapter by chapter.';
 
 function StageFallback({ height }) {
   return (
@@ -35,10 +33,10 @@ export default function Home() {
             <h1 className="glitch story-hook" data-text={HOOK.toUpperCase()}>
               {HOOK.toUpperCase()}
             </h1>
-            <p className="hero-bio">{STORY_BIO}</p>
+            <p className="hero-bio">{RESUME.summary}</p>
             <div className="hero-cta">
-              <a className="btn btn-primary" href="#origin">
-                Begin the story
+              <a className="btn btn-primary" href="#works">
+                See projects
               </a>
               <a className="btn" href={SITE.socials.github} target="_blank" rel="noreferrer">
                 GitHub ↗
@@ -57,16 +55,11 @@ export default function Home() {
         <DigitalRain height={110} />
       </div>
 
-      <section id="origin" className="section animate-in" aria-label="Chapter one, competitive programming">
+      <section id="origin" className="section animate-in" aria-label="Competitive programming">
         <header className="section-head">
-          <span className="mono">//CH.01</span>
-          <h2 className="section-title">The Origin</h2>
+          <span className="mono">01</span>
+          <h2 className="section-title">Competitive programming</h2>
         </header>
-        <p className="section-story">
-          Before frameworks, there were problems. Hundreds of them — graph traversals at 2 AM,
-          DP tables until the logic finally clicked. Competitive programming forged the
-          algorithmic core that everything else in this story runs on.
-        </p>
         <div className="stats-row">
           <div className="hud-card stat-tile" ref={ratingRef}>
             <div className="stat-label mono">CODEFORCES_RATING</div>
@@ -88,16 +81,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="craft" className="section animate-in" aria-label="Chapter two, technical expertise">
+      <section id="craft" className="section animate-in" aria-label="Skills">
         <header className="section-head">
-          <span className="mono">//CH.02</span>
-          <h2 className="section-title">The Craft</h2>
+          <span className="mono">02</span>
+          <h2 className="section-title">Skills</h2>
         </header>
-        <p className="section-story">
-          Problems taught me to think; systems taught me to build. Spring Boot backends that
-          scale, React frontends that feel instant — and the database and deployment tooling
-          that keeps both of them honest.
-        </p>
         <div className="skills-grid">
           {SITE.skillCategories.map((cat) => (
             <article key={cat.name} className="hud-card skill-card">
@@ -117,16 +105,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="frontier" className="section animate-in" aria-label="Chapter three, beyond the stack">
+      <section id="frontier" className="section animate-in" aria-label="Applied ML">
         <header className="section-head">
-          <span className="mono">//CH.03</span>
-          <h2 className="section-title">The Frontier</h2>
+          <span className="mono">03</span>
+          <h2 className="section-title">Applied ML</h2>
         </header>
-        <p className="section-story">
-          Frontend craft is one stop on the map, not the destination. The same hands that build
-          physics-driven interfaces also train small language models and finetune them for
-          specific business use cases — the frontier is where product, code and ML converge.
-        </p>
         <div className="frontier-grid">
           <div className="hud-card nodes-panel">
             <Suspense fallback={<StageFallback height={430} />}>
@@ -154,15 +137,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="works" className="section animate-in" aria-label="Chapter four, selected works">
+      <section id="works" className="section animate-in" aria-label="Projects">
         <header className="section-head">
-          <span className="mono">//CH.04</span>
-          <h2 className="section-title">The Works</h2>
+          <span className="mono">04</span>
+          <h2 className="section-title">Projects</h2>
         </header>
-        <p className="section-story">
-          Theory became artifacts. Each project below started as a question I couldn&apos;t let
-          go of — and ended as a system running in production.
-        </p>
         <div className="works-grid">
           {PROJECTS.map((p) => (
             <ProjectCard key={p.id} project={p} />
@@ -170,20 +149,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="epilogue" className="section epilogue animate-in" aria-label="Epilogue and contact">
+      <section id="epilogue" className="section epilogue animate-in" aria-label="Contact">
         <div className="hud-card epi-panel">
-          <p className="epi-kicker mono">//EPILOGUE</p>
-          <h2 className="glitch epi-title" data-text="YOUR MOVE.">
-            YOUR MOVE.
-          </h2>
+          <p className="epi-kicker mono">CONTACT</p>
+          <h2 className="epi-title">Get in touch</h2>
           <p className="epi-copy">
-            Every system ships; every story continues. If you&apos;re building something
-            ambitious and need an engineer who cares about both the algorithm and the
+            If you&apos;re building something ambitious and need an engineer who cares about both the algorithm and the
             experience — I&apos;d love to hear about it.
           </p>
           <div className="hero-cta center">
             <a className="btn btn-primary" href={`mailto:${SITE.socials.email}`}>
-              Start a conversation
+              Email me
             </a>
             <a className="btn" href={SITE.socials.github} target="_blank" rel="noreferrer">
               GitHub ↗

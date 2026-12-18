@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 
 const CHAPTERS = [
-  { id: 'origin', num: '01', label: 'Origin' },
-  { id: 'craft', num: '02', label: 'Craft' },
-  { id: 'frontier', num: '03', label: 'Frontier' },
-  { id: 'works', num: '04', label: 'Works' },
-  { id: 'epilogue', num: '05', label: 'Epilogue' }
+  { id: 'origin', num: '01', label: 'Competitive' },
+  { id: 'craft', num: '02', label: 'Skills' },
+  { id: 'frontier', num: '03', label: 'Applied ML' },
+  { id: 'works', num: '04', label: 'Projects' },
+  { id: 'epilogue', num: '05', label: 'Contact' }
 ];
 
 export default function ChapterRail() {
@@ -29,10 +29,10 @@ export default function ChapterRail() {
   }, []);
 
   return (
-    <nav className="chapter-rail" aria-label="Story chapters">
+    <nav className="chapter-rail" aria-label="Page sections">
       {CHAPTERS.map((c) => (
         <a key={c.id} href={`#${c.id}`} className={`rail-item${active === c.id ? ' active' : ''}`}>
-          <span className="rail-label mono">{`${c.num} // ${c.label}`}</span>
+          <span className="rail-label mono">{`${c.num} ${c.label}`}</span>
           <span className="rail-diamond" aria-hidden="true" />
         </a>
       ))}

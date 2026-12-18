@@ -93,7 +93,11 @@ export const RESUME = {
   moreProjects: [
     { title: 'Quantistrat', desc: 'Python package for financial data analysis and capital-market strategy implementation.' },
     { title: 'Longlinked', desc: 'AI-powered LinkedIn automation bot that generates, schedules, and posts content autonomously.' },
-    { title: 'Clothes Vision', desc: 'Rule-based wardrobe recommendation system driven by occasion, season, and style preferences.' }
+    { title: 'Clothes Vision', desc: 'Rule-based wardrobe recommendation system driven by occasion, season, and style preferences.' },
+    { title: 'Meeting Room Booking', desc: 'Django web app for booking meeting rooms.' },
+    { title: 'BERT Sentiment Classifier', desc: 'Fine-tuned bert-base-uncased on IMDB reviews with Hugging Face Transformers.' },
+    { title: 'Maze Solver', desc: 'Python maze solver comparing breadth-first and depth-first search.' },
+    { title: 'GPU Benchmark', desc: 'PyTorch sanity check and matmul benchmark for a 2 GB Pascal laptop GPU, measuring fp32 and fp16 against the CPU.' }
   ],
   competitive: {
     title: 'Codeforces Expert',
