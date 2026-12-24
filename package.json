@@ -10,6 +10,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
+    "presmoke": "node scripts/generate-posts.js",
     "smoke": "node scripts/smoke-render.mjs",
     "format": "prettier --write .",
     "predeploy": "npm run build",
